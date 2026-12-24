@@ -1,0 +1,9 @@
+# Public pages (home, PNR status, sign in) may be indexed.
+# Everything below needs an account or is a one-off search result.
+User-agent: *
+Disallow: /admin
+Disallow: /account
+Disallow: /trips
+Disallow: /book/
+Disallow: /search
+Disallow: /forgot-password

@@ -44,7 +44,9 @@ exports.getUserBookings = asyncHandler(async (req, res) => {
      const userRole = req.user.role;
      const { status, page, limit, all, search } = req.query;
 
-     const isAdminAll = (all === 'true' || all === true) || userRole === 'ADMIN';
+     // Only admins may list everyone's bookings, and only when they ask for it.
+     // Without the role check any signed-in user could read all bookings with ?all=true.
+     const isAdminAll = userRole === 'ADMIN' && (all === 'true' || all === true);
 
      const result = await bookingService.getUserBookings(userId, {
           status,

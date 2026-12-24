@@ -1,0 +1,180 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Colour tokens as RGB channels so Tailwind's opacity modifiers (bg-brand-50/40) keep working.
+   * Dark theme: tints (50–300) become deep tints and text shades (700–900) become light; the
+   * fill shades (500–600) never change, so white text on buttons and badges keeps its contrast.
+   * Every text/background pair used by the app meets WCAG AA in both themes.
+   */
+  :root {
+    --brand-50: 238 242 255;
+    --brand-100: 224 231 255;
+    --brand-200: 195 205 254;
+    --brand-300: 157 174 252;
+    --brand-400: 113 135 248;
+    --brand-500: 76 99 242;
+    --brand-600: 54 71 230;
+    --brand-700: 44 56 203;
+    --brand-800: 39 49 164;
+    --brand-900: 37 47 130;
+    --brand-950: 23 28 76;
+    --rose-50: 255 241 242;
+    --rose-100: 255 228 230;
+    --rose-200: 254 205 211;
+    --rose-300: 253 164 175;
+    --rose-400: 251 113 133;
+    --rose-500: 244 63 94;
+    --rose-600: 225 29 72;
+    --rose-700: 190 18 60;
+    --rose-800: 159 18 57;
+    --rose-900: 136 19 55;
+    --emerald-50: 236 253 245;
+    --emerald-100: 209 250 229;
+    --emerald-200: 167 243 208;
+    --emerald-300: 110 231 183;
+    --emerald-400: 52 211 153;
+    --emerald-500: 16 185 129;
+    --emerald-600: 5 150 105;
+    --emerald-700: 4 120 87;
+    --emerald-800: 6 95 70;
+    --emerald-900: 6 78 59;
+    --amber-50: 255 251 235;
+    --amber-100: 254 243 199;
+    --amber-200: 253 230 138;
+    --amber-300: 252 211 77;
+    --amber-400: 251 191 36;
+    --amber-500: 245 158 11;
+    --amber-600: 217 119 6;
+    --amber-700: 180 83 9;
+    --amber-800: 146 64 14;
+    --amber-900: 120 53 15;
+    --ink: 11 18 32;
+    --ink-soft: 51 65 85;
+    --ink-muted: 82 92 110;
+    --ink-faint: 99 108 124;
+    --surface: 255 255 255;
+    --surface-subtle: 247 248 251;
+    --surface-muted: 238 241 246;
+    --line: 227 231 238;
+    --line-strong: 203 210 221;
+    --shadow-color: 15 23 42;
+    --shadow-strength: 1;
+    color-scheme: light;
+  }
+
+  /* Screen only: a printed ticket is always black on white. */
+  @media screen {
+    :root[data-theme='dark'] {
+      --brand-50: 23 29 64;
+      --brand-100: 30 38 84;
+      --brand-200: 43 53 118;
+      --brand-300: 62 75 168;
+      --brand-400: 101 119 242;
+      --brand-500: 76 99 242;
+      --brand-600: 54 71 230;
+      --brand-700: 174 185 255;
+      --brand-800: 200 208 255;
+      --brand-900: 223 228 255;
+      --brand-950: 14 18 51;
+      --rose-50: 43 17 25;
+      --rose-100: 59 21 33;
+      --rose-200: 94 30 49;
+      --rose-300: 140 43 69;
+      --rose-400: 226 85 112;
+      --rose-500: 244 63 94;
+      --rose-600: 225 29 72;
+      --rose-700: 252 157 176;
+      --rose-800: 253 186 198;
+      --rose-900: 254 213 220;
+      --emerald-50: 10 35 26;
+      --emerald-100: 14 50 37;
+      --emerald-200: 20 81 58;
+      --emerald-300: 30 124 87;
+      --emerald-400: 45 181 127;
+      --emerald-500: 16 185 129;
+      --emerald-600: 5 150 105;
+      --emerald-700: 111 227 178;
+      --emerald-800: 157 237 203;
+      --emerald-900: 196 245 223;
+      --amber-50: 42 29 8;
+      --amber-100: 58 41 11;
+      --amber-200: 93 64 16;
+      --amber-300: 140 95 22;
+      --amber-400: 225 161 43;
+      --amber-500: 245 158 11;
+      --amber-600: 217 119 6;
+      --amber-700: 249 203 110;
+      --amber-800: 251 218 149;
+      --amber-900: 253 233 191;
+      --ink: 233 237 245;
+      --ink-soft: 199 206 220;
+      --ink-muted: 164 173 191;
+      --ink-faint: 143 153 173;
+      --surface: 19 26 42;
+      --surface-subtle: 11 17 32;
+      --surface-muted: 28 37 56;
+      --line: 38 49 73;
+      --line-strong: 54 67 95;
+
+      --shadow-color: 0 0 0;
+      --shadow-strength: 4;
+      color-scheme: dark;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    /* Keep focused fields clear of the sticky header and of bottom action bars on phones */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 6.5rem;
+  }
+
+  body {
+    @apply min-h-dvh bg-surface-subtle font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-subtle;
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight text-ink;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

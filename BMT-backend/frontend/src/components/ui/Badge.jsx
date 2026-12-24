@@ -1,10 +1,18 @@
-import { BOOKING_STATUS_COLORS } from '../../utils/constants';
+import { cn } from '@/lib/cn';
 
-export default function Badge({ status, className = '' }) {
-  const color = BOOKING_STATUS_COLORS[status] || 'bg-gray-100 text-gray-800';
+const TONES = {
+  neutral: 'bg-surface-muted text-ink-soft',
+  brand: 'bg-brand-50 text-brand-700',
+  success: 'bg-emerald-50 text-emerald-700',
+  warning: 'bg-amber-50 text-amber-800',
+  danger: 'bg-rose-50 text-rose-700',
+};
+
+export function Badge({ tone = 'neutral', className, ...props }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${color} ${className}`}>
-      {status?.replace(/_/g, ' ')}
-    </span>
+    <span
+      className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium', TONES[tone], className)}
+      {...props}
+    />
   );
 }

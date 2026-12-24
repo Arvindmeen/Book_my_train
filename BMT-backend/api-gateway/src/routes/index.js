@@ -317,7 +317,7 @@ router.get('/gateway/health', (req, res) => {
           timestamp: new Date().toISOString()
      });
 });
-router.get('/gateway/circuit-breakers', (req, res) => {
+router.get('/gateway/circuit-breakers', requireAdmin, (req, res) => {
      const status = getCircuitBreakerStatus();
      res.status(200).json({
           success: true,
@@ -326,7 +326,8 @@ router.get('/gateway/circuit-breakers', (req, res) => {
 });
 
 // Real-Time Microservices & Infrastructure Cluster Ping
-router.get('/admin/system-health', async (req, res) => {
+// Admin only: reveals internal service addresses and topology.
+router.get('/admin/system-health', requireAdmin, async (req, res) => {
      const services = [
           { name: 'API Gateway', port: 4000, url: 'http://127.0.0.1:4000/health', role: 'Reverse proxy, JWT verification & rate limiting' },
           { name: 'User Service', port: 4001, url: `${config.SERVICES.USER_SERVICE_URL}/health`, role: 'Authentication, Redis OTP & bcrypt sessions' },
