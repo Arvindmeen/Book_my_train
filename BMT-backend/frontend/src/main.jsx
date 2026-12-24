@@ -1,34 +1,18 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
-import './index.css';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { RouterProvider } from 'react-router-dom';
+import { AppProviders } from '@/app/providers';
+import { router } from '@/app/router';
+import '@/styles/index.css';
 
-// Register Service Worker for PWA installation
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((err) => {
-      console.warn('PWA Service Worker registration skipped:', err);
-    });
-  });
-}
+// Remove any service worker left behind by the previous version of the site,
+// so returning visitors don't get a stale cached app.
+navigator.serviceWorker?.getRegistrations?.().then((registrations) => registrations.forEach((r) => r.unregister()));
 
-// Listen for Chrome/Edge install prompt event
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  window.deferredPrompt = e;
-  window.dispatchEvent(new CustomEvent('pwa:ready'));
-});
-
-window.addEventListener('appinstalled', () => {
-  window.deferredPrompt = null;
-  window.dispatchEvent(new CustomEvent('pwa:installed'));
-});
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
+  </StrictMode>,
 );

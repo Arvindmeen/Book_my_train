@@ -1,28 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png?v=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Book My Train — Train tickets in a few taps</title>
+    <meta name="description" content="Search trains, check seat availability and book Indian Railways tickets in a few taps. Track your PNR and manage trips in one place." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved or system theme before first paint, so the page never flashes the wrong
+      // colours. Same rule as src/lib/theme.js (key "bmt_theme": light | dark | absent = system).
+      (function () {
+        var dark = false;
+        try {
+          var saved = localStorage.getItem('bmt_theme');
+          dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#131A2A');
+      })();
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Book My Train" />
+    <meta property="og:title" content="Book My Train — Train tickets in a few taps" />
+    <meta property="og:description" content="Search trains, check live seat availability and book in a few taps. Track your PNR and manage trips in one place." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#059669" />
-    <meta name="description" content="Book My Train - Fast, seamless Indian Railway ticket bookings, live PNR tracking, and gourmet train seat delivery." />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Book My Train" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Preload key visual assets for instant rendering without delays -->
-    <link rel="preload" as="image" href="/vande_bharat_kanpur.jpg" fetchpriority="high" />
-    <link rel="preload" as="image" href="/palace_on_wheels_station.jpg" />
-    <link rel="preload" as="image" href="/nilgiri_station.jpg" />
-    <link rel="preload" as="image" href="/navbar-logo.jpg" />
-    <title>Book My Train | Train Ticketing Portal</title>
   </head>
-  <body class="bg-[#FAFCFE] text-slate-900 antialiased font-sans">
+  <body>
     <div id="root"></div>
+    <noscript>Book My Train needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

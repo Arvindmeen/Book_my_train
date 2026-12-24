@@ -1,27 +1,13 @@
-﻿{
-  "name": "Book My Train - Express Railway Portal",
+{
+  "name": "Book My Train",
   "short_name": "Book My Train",
-  "description": "Fast, seamless Indian Railway ticket bookings, live PNR tracking, and gourmet train seat delivery.",
+  "description": "Search trains and book tickets in a few taps.",
   "start_url": "/",
-  "id": "/",
   "display": "standalone",
-  "background_color": "#FAFCFE",
-  "theme_color": "#059669",
-  "orientation": "portrait-primary",
-  "scope": "/",
+  "background_color": "#F7F8FB",
+  "theme_color": "#3647E6",
   "icons": [
-    {
-      "src": "/favicon.png",
-      "sizes": "148x148",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/favicon.png",
-      "sizes": "148x148",
-      "type": "image/png"
-    }
-  ],
-  "categories": ["travel", "transportation", "productivity"],
-  "screenshots": []
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/favicon.png", "sizes": "148x148", "type": "image/png" }
+  ]
 }

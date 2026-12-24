@@ -283,24 +283,28 @@ const getAvailability = async (scheduleId) => {
      // Aggregate seats by travelClass
      const seats = await prisma.seatInventory.findMany({
           where: { scheduleId },
-          select: { seatNumber: true, travelClass: true, coach: true, status: true, lockExpiresAt: true },
+          select: { seatNumber: true, travelClass: true, coach: true, status: true, lockExpiresAt: true, price: true },
      });
 
      const classMap = {
-          '1A': { totalSeats: 0, available: 0, locked: 0, booked: 0 },
-          '2A': { totalSeats: 0, available: 0, locked: 0, booked: 0 },
-          '3A': { totalSeats: 0, available: 0, locked: 0, booked: 0 },
-          'SL': { totalSeats: 0, available: 0, locked: 0, booked: 0 },
-          '2S': { totalSeats: 0, available: 0, locked: 0, booked: 0 },
+          '1A': { totalSeats: 0, available: 0, locked: 0, booked: 0, fare: null },
+          '2A': { totalSeats: 0, available: 0, locked: 0, booked: 0, fare: null },
+          '3A': { totalSeats: 0, available: 0, locked: 0, booked: 0, fare: null },
+          'SL': { totalSeats: 0, available: 0, locked: 0, booked: 0, fare: null },
+          '2S': { totalSeats: 0, available: 0, locked: 0, booked: 0, fare: null },
      };
 
      const now = new Date();
      for (const s of seats) {
           const tc = s.travelClass || getSeatClassAndCoach(s.seatNumber, schedule.totalSeats, 'EXPRESS', schedule.trainName).travelClass;
           if (!classMap[tc]) {
-               classMap[tc] = { totalSeats: 0, available: 0, locked: 0, booked: 0 };
+               classMap[tc] = { totalSeats: 0, available: 0, locked: 0, booked: 0, fare: null };
           }
           classMap[tc].totalSeats++;
+          // Lowest seat price in the class: the "from ₹…" fare shown in search results.
+          if (typeof s.price === 'number' && (classMap[tc].fare === null || s.price < classMap[tc].fare)) {
+               classMap[tc].fare = s.price;
+          }
           const isLockExpired = s.status === 'LOCKED' && s.lockExpiresAt && new Date(s.lockExpiresAt) < now;
           if (s.status === 'AVAILABLE' || isLockExpired) classMap[tc].available++;
           else if (s.status === 'LOCKED') classMap[tc].locked++;

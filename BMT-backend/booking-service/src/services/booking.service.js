@@ -60,6 +60,25 @@ const fetchStationName = async (stationId) => {
      }
 };
 
+/** { name, code } of a station for API responses, or null. Cached in stationClient. */
+const fetchStationRef = async (stationId) => {
+     if (!stationId) return null;
+     try {
+          const station = await stationClient.getStationById(stationId);
+          return station ? { name: station.name, code: station.code } : null;
+     } catch (err) {
+          logger.warn('Failed to resolve station for booking response', { stationId, error: err.message });
+          return null;
+     }
+};
+
+/** Resolves every from/to station of the given bookings once: Map(stationId → { name, code }). */
+const resolveStations = async (bookings) => {
+     const ids = [...new Set(bookings.flatMap(b => [b.fromStationId, b.toStationId]).filter(Boolean))];
+     const refs = await Promise.all(ids.map(fetchStationRef));
+     return new Map(ids.map((id, i) => [id, refs[i]]));
+};
+
 // ─── Idempotency Helper ──────────────────────────────────────────────────────
 
 const checkIdempotency = async (key) => {
@@ -901,10 +920,14 @@ const getBooking = async (bookingId, userId) => {
           } catch (_) {}
      }
 
+     const stations = await resolveStations([booking]);
+
      return {
           id: booking.id,
           pnr: booking.pnr,
           status: effectiveStatus,
+          from: stations.get(booking.fromStationId) || null,
+          to: stations.get(booking.toStationId) || null,
           isWaitlist,
           travelClass: tc,
           scheduleId: booking.scheduleId,
@@ -1019,6 +1042,8 @@ const getUserBookings = async (userId, { status, page = 1, limit = 10, all = fal
           }
      }
 
+     const stations = await resolveStations(bookings);
+
      // Precompute sequential waitlist positions across schedules & classes for all waitlisted bookings
      const wlBookings = bookings.filter(b => (b.seats || []).length === 0 || b.status === 'WAITLISTED');
      const scheduleIdsForWl = [...new Set(wlBookings.map(b => b.scheduleId))];
@@ -1074,6 +1099,8 @@ const getUserBookings = async (userId, { status, page = 1, limit = 10, all = fal
                     id: b.id,
                     pnr: b.pnr,
                     status: effectiveStatus,
+                    from: stations.get(b.fromStationId) || null,
+                    to: stations.get(b.toStationId) || null,
                     isWaitlist,
                     travelClass: tc,
                     scheduleId: b.scheduleId,
@@ -1315,9 +1342,10 @@ const getPnrStatus = async (pnr) => {
           } catch (_) {}
      }
 
+     // Public endpoint (no sign-in): return journey status only. Passenger names, the internal
+     // booking ID and the amount paid stay private to the account holder.
      return {
           pnr: booking.pnr || cleanPnr,
-          bookingId: booking.id,
           trainNumber: booking.trainNumber,
           trainName: cleanTrainName(booking.trainName),
           departureDate: booking.departureDate,
@@ -1330,7 +1358,6 @@ const getPnrStatus = async (pnr) => {
           fromStationId: booking.fromStationId,
           toStationId: booking.toStationId,
           seatCount: booking.seatCount,
-          totalAmount: booking.totalAmount,
           passengers: booking.passengers.map((p, idx) => {
                const seat = booking.seats[idx] || booking.seats.find(s => s.seatId === p.seatId);
                const coach = isWaitlist
@@ -1338,7 +1365,6 @@ const getPnrStatus = async (pnr) => {
                     : (tc === '1A' ? 'H1' : tc === '2A' ? 'A1' : tc === '3A' ? 'B1' : tc === '2S' ? 'D1' : tc === 'EC' ? 'E1' : tc === 'CC' ? 'C1' : 'S1');
                const wlPosNumber = priorWlCount + idx + 1;
                return {
-                    name: p.name,
                     age: p.age,
                     gender: p.gender,
                     status: isWaitlist
@@ -1352,7 +1378,6 @@ const getPnrStatus = async (pnr) => {
           seats: booking.seats.map(s => ({
                seatNumber: s.seatNumber,
                seatType: s.seatType,
-               price: s.price,
           })),
           createdAt: booking.createdAt,
      };

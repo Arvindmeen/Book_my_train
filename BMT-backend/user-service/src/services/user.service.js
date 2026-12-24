@@ -59,7 +59,9 @@ const updateProfile = async (userId, data) => {
      const updateData = {};
      if (firstName !== undefined) updateData.firstName = firstName;
      if (lastName !== undefined) updateData.lastName = lastName;
-     if (email !== undefined) updateData.email = email;
+     // `email` is deliberately not updatable here: changing it needs proof of ownership (OTP),
+     // and the admin role is derived from the e-mail address.
+     void email;
      if (phone !== undefined) updateData.phone = phone;
      if (gender !== undefined) updateData.gender = gender;
      if (dateOfBirth !== undefined) updateData.dateOfBirth = dateOfBirth;
