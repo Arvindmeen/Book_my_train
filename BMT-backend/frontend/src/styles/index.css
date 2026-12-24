@@ -7,22 +7,33 @@
 @layer base {
   /*
    * Colour tokens as RGB channels so Tailwind's opacity modifiers (bg-brand-50/40) keep working.
+   * Palette: royal maroon (brand) with a gold accent on warm ivory; dark theme sits on plum-black.
    * Dark theme: tints (50–300) become deep tints and text shades (700–900) become light; the
    * fill shades (500–600) never change, so white text on buttons and badges keeps its contrast.
    * Every text/background pair used by the app meets WCAG AA in both themes.
    */
   :root {
-    --brand-50: 238 242 255;
-    --brand-100: 224 231 255;
-    --brand-200: 195 205 254;
-    --brand-300: 157 174 252;
-    --brand-400: 113 135 248;
-    --brand-500: 76 99 242;
-    --brand-600: 54 71 230;
-    --brand-700: 44 56 203;
-    --brand-800: 39 49 164;
-    --brand-900: 37 47 130;
-    --brand-950: 23 28 76;
+    --brand-50: 253 242 245;
+    --brand-100: 250 228 235;
+    --brand-200: 244 199 212;
+    --brand-300: 231 150 174;
+    --brand-400: 205 90 126;
+    --brand-500: 168 40 80;
+    --brand-600: 140 30 64;
+    --brand-700: 117 24 54;
+    --brand-800: 94 20 45;
+    --brand-900: 74 17 37;
+    --brand-950: 46 10 24;
+    --gold-50: 254 250 238;
+    --gold-100: 252 241 210;
+    --gold-200: 247 223 160;
+    --gold-300: 236 198 108;
+    --gold-400: 215 165 72;
+    --gold-500: 184 134 41;
+    --gold-600: 150 106 26;
+    --gold-700: 128 88 20;
+    --gold-800: 102 70 18;
+    --gold-900: 82 57 17;
     --rose-50: 255 241 242;
     --rose-100: 255 228 230;
     --rose-200: 254 205 211;
@@ -53,16 +64,16 @@
     --amber-700: 180 83 9;
     --amber-800: 146 64 14;
     --amber-900: 120 53 15;
-    --ink: 11 18 32;
-    --ink-soft: 51 65 85;
-    --ink-muted: 82 92 110;
-    --ink-faint: 99 108 124;
+    --ink: 30 16 24;
+    --ink-soft: 72 54 64;
+    --ink-muted: 99 84 92;
+    --ink-faint: 114 99 107;
     --surface: 255 255 255;
-    --surface-subtle: 247 248 251;
-    --surface-muted: 238 241 246;
-    --line: 227 231 238;
-    --line-strong: 203 210 221;
-    --shadow-color: 15 23 42;
+    --surface-subtle: 250 247 243;
+    --surface-muted: 243 237 232;
+    --line: 234 226 220;
+    --line-strong: 214 203 195;
+    --shadow-color: 46 16 28;
     --shadow-strength: 1;
     color-scheme: light;
   }
@@ -70,17 +81,27 @@
   /* Screen only: a printed ticket is always black on white. */
   @media screen {
     :root[data-theme='dark'] {
-      --brand-50: 23 29 64;
-      --brand-100: 30 38 84;
-      --brand-200: 43 53 118;
-      --brand-300: 62 75 168;
-      --brand-400: 101 119 242;
-      --brand-500: 76 99 242;
-      --brand-600: 54 71 230;
-      --brand-700: 174 185 255;
-      --brand-800: 200 208 255;
-      --brand-900: 223 228 255;
-      --brand-950: 14 18 51;
+      --brand-50: 41 14 25;
+      --brand-100: 56 19 34;
+      --brand-200: 86 27 50;
+      --brand-300: 128 40 72;
+      --brand-400: 215 98 135;
+      --brand-500: 168 40 80;
+      --brand-600: 140 30 64;
+      --brand-700: 246 166 191;
+      --brand-800: 249 197 213;
+      --brand-900: 252 224 232;
+      --brand-950: 24 8 15;
+      --gold-50: 38 29 12;
+      --gold-100: 54 41 15;
+      --gold-200: 86 65 22;
+      --gold-300: 128 96 32;
+      --gold-400: 214 168 82;
+      --gold-500: 184 134 41;
+      --gold-600: 150 106 26;
+      --gold-700: 236 199 124;
+      --gold-800: 243 216 160;
+      --gold-900: 248 233 200;
       --rose-50: 43 17 25;
       --rose-100: 59 21 33;
       --rose-200: 94 30 49;
@@ -111,15 +132,15 @@
       --amber-700: 249 203 110;
       --amber-800: 251 218 149;
       --amber-900: 253 233 191;
-      --ink: 233 237 245;
-      --ink-soft: 199 206 220;
-      --ink-muted: 164 173 191;
-      --ink-faint: 143 153 173;
-      --surface: 19 26 42;
-      --surface-subtle: 11 17 32;
-      --surface-muted: 28 37 56;
-      --line: 38 49 73;
-      --line-strong: 54 67 95;
+      --ink: 246 237 241;
+      --ink-soft: 216 202 209;
+      --ink-muted: 183 167 175;
+      --ink-faint: 161 145 153;
+      --surface: 33 22 28;
+      --surface-subtle: 21 14 19;
+      --surface-muted: 45 32 39;
+      --line: 58 43 51;
+      --line-strong: 80 61 71;
 
       --shadow-color: 0 0 0;
       --shadow-strength: 4;

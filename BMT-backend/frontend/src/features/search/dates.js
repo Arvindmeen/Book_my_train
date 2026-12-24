@@ -10,7 +10,8 @@ export function relativeDayLabel(date) {
 }
 
 /** Results URL for a search; station codes and an ISO date keep it short and shareable. */
-export function searchUrl({ from, to, date }) {
+export function searchUrl({ from, to, date, travelClass }) {
   const params = new URLSearchParams({ from: from.code, to: to.code, date });
+  if (travelClass) params.set('class', travelClass);
   return `/search?${params}`;
 }

@@ -86,6 +86,8 @@ service boundaries (user, search, inventory, booking, payment, admin).
 | 4. Manage trips | My trips (upcoming / past), trip detail & e-ticket, cancellation with refund preview, public PNR status, profile & security | ✅ Done |
 | 5. Admin console | Overview, all bookings, schedules (add / cancel a run), trains (3-step add wizard, route editor), stations, system health (admin role only) | ✅ Done |
 | 6. Hardening | Lint, accessibility audit, performance budget, SEO, dark mode, tests (Vitest + Playwright) | ✅ Done |
+| 7. Landing & navigation | Illustrated hero with the search on top, next trip, quick actions, popular routes, how it works, features, travel classes, FAQ; header with Help and theme toggle; slide-in phone menu; full footer | ✅ Done |
+| 8. Royal palette & live landing | Maroon & gold palette on warm ivory (plum-black in dark); hero photo instead of the illustration; sign-in-aware hero, quick actions and closing call to action; travel-day picker on popular routes; class explorer that pre-filters search results (`?class=3A`); refreshed admin shell and overview | ✅ Done |
 
 ## Working on the frontend
 
@@ -123,6 +125,29 @@ contrast. Printed tickets always use the light theme.
 **Tests.** 62 unit and component tests: seat allocation, journey times across midnight, trip
 grouping, the train seat-plan builder, route validation, form schemas, the HTTP client (single
 token refresh for parallel requests, sign-out on a revoked refresh token, cancellation) and
-components (PNR page, theme switch). 34 end-to-end tests on desktop and 29 on a phone: search →
+components (PNR page, theme switch). 36 end-to-end tests on desktop and 32 on a phone: search →
 book → pay (Razorpay stubbed) → confirmed ticket, form validation, sign-in redirect, PNR lookup,
-the admin console, and the accessibility scans above.
+the admin console, the phone menu, Help and popular-route links, and the accessibility scans above.
+
+## Landing page content rules
+
+Everything on the home page has to stay true: `features/home/content.js` holds the copy.
+Popular routes are ones the seeded network serves (checked against the live search API),
+and the FAQ answers match booking-service: full refund on cancelling a paid ticket,
+automatic first-come waitlist promotion, seats held for 10 minutes while paying,
+booking up to 120 days ahead, at most 6 travellers per booking. Change the copy when those rules change.
+
+### Phase 8 notes
+
+- **Colours.** `brand` is royal maroon and `gold` is the accent; both are CSS-variable scales in
+  `src/styles/index.css` with the same dark-theme rules as before (50–300 deepen, 700–900 lighten,
+  500/600 fixed). Blocks that stay dark in both themes (`bg-brand-950`) use fixed light colours for
+  text: `#F2DCE3` body, `#ECC66C` gold. Keep `index.html`, `lib/theme.js`, `manifest.json`,
+  `favicon.svg` and the Razorpay theme colour in step with the palette.
+- **Hero photo.** `public/images/rajdhani-{800,1600}.{webp,jpg}`: "22222 Rajdhani Express" by
+  Heyranjeet, Wikimedia Commons, CC0. Credited in the footer as a courtesy (CC0 does not require it).
+- **Signed in vs guest.** Guests see account benefits and a sign-up call to action; signed-in travellers
+  get a greeting, their next trip and shortcuts (plus Admin console for admins). PNR check is open to all.
+- **Class hand-off.** The class explorer stores the chosen class (`features/search/classPick.js`); the
+  hero search form shows it as a removable "Only 3A" chip and sends it as `?class=`, which the results
+  page applies as its initial class filter.

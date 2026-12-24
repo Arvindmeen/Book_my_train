@@ -38,7 +38,7 @@ export async function payWithRazorpay({ order, description, prefill }) {
       name: 'Book My Train',
       description,
       prefill,
-      theme: { color: '#3647E6' },
+      theme: { color: '#8C1E40' },
       handler: (response) => {
         settled = true;
         resolve({ paymentId: response.razorpay_payment_id, signature: response.razorpay_signature });

@@ -8,7 +8,7 @@ import { useSyncExternalStore } from 'react';
 export const STORAGE_KEY = 'bmt_theme';
 export const THEME_PREFERENCES = ['system', 'light', 'dark'];
 
-const THEME_COLOR = { light: '#FFFFFF', dark: '#131A2A' };
+const THEME_COLOR = { light: '#FFFFFF', dark: '#21161C' };
 const media = typeof window !== 'undefined' ? (window.matchMedia?.('(prefers-color-scheme: dark)') ?? null) : null;
 const listeners = new Set();
 

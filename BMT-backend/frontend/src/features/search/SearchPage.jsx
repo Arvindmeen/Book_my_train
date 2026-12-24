@@ -5,6 +5,7 @@ import { format, isBefore, startOfToday } from 'date-fns';
 import { ArrowRight, ChevronDown, Pencil, SearchX, TrainFront } from 'lucide-react';
 import { Alert, Button, Card, Skeleton } from '@/components/ui';
 import { fromISODate, plural, toISODate } from '@/lib/format';
+import { cleanClassCode } from './classPick';
 import { useDocumentTitle } from '@/lib/useDocumentTitle';
 import { cn } from '@/lib/cn';
 import { useTrainSearch } from './hooks';
@@ -80,7 +81,11 @@ export default function SearchPage() {
     rawDate && /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && !isBefore(fromISODate(rawDate), startOfToday()) ? rawDate : toISODate(new Date());
 
   const [editing, setEditing] = useState(false);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  // A class picked on the home page arrives as ?class=3A and starts the results filtered to it.
+  const [filters, setFilters] = useState(() => {
+    const picked = cleanClassCode(params.get('class'));
+    return picked ? { ...DEFAULT_FILTERS, classes: [picked] } : DEFAULT_FILTERS;
+  });
   const [showNotRunning, setShowNotRunning] = useState(false);
   const search = useTrainSearch({ from, to, date });
 

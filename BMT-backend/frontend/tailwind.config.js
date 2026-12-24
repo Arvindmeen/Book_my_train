@@ -25,6 +25,7 @@ export default {
         rose: scale('rose'),
         emerald: scale('emerald'),
         amber: scale('amber'),
+        gold: scale('gold'),
         ink: { DEFAULT: token('ink'), soft: token('ink-soft'), muted: token('ink-muted'), faint: token('ink-faint') },
         surface: { DEFAULT: token('surface'), subtle: token('surface-subtle'), muted: token('surface-muted') },
         line: { DEFAULT: token('line'), strong: token('line-strong') },
@@ -50,6 +51,7 @@ export default {
           from: { opacity: '0', transform: 'translateY(8px) scale(0.98)' },
           to: { opacity: '1', transform: 'none' },
         },
+        'sheet-in': { from: { transform: 'translateX(100%)' }, to: { transform: 'none' } },
       },
       animation: {
         shimmer: 'shimmer 1.4s infinite',

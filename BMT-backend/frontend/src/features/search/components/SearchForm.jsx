@@ -2,12 +2,13 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { m } from 'framer-motion';
 import { addDays } from 'date-fns';
-import { ArrowUpDown, Search } from 'lucide-react';
+import { ArrowUpDown, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { toISODate } from '@/lib/format';
 import { recentStations, useRecentSearches } from '../recentSearches';
 import { searchUrl } from '../dates';
+import { useClassPick } from '../classPick';
 import { DateField } from './DateField';
 import { StationField } from './StationField';
 
@@ -18,6 +19,10 @@ import { StationField } from './StationField';
 export function SearchForm({ initial, layout = 'hero', onSearched }) {
   const navigate = useNavigate();
   const { items, add } = useRecentSearches();
+  const compact = layout === 'compact';
+  const pickedClass = useClassPick((s) => s.code);
+  const clearClass = useClassPick((s) => s.clear);
+  const travelClass = compact ? undefined : (pickedClass ?? undefined);
   const [from, setFrom] = useState(initial?.from ?? null);
   const [to, setTo] = useState(initial?.to ?? null);
   const [date, setDate] = useState(initial?.date ?? toISODate(new Date()));
@@ -38,7 +43,7 @@ export function SearchForm({ initial, layout = 'hero', onSearched }) {
     if (Object.keys(nextErrors).length) return;
 
     add({ from, to });
-    navigate(searchUrl({ from, to, date }));
+    navigate(searchUrl({ from, to, date, travelClass }));
     onSearched?.();
   };
 
@@ -47,8 +52,6 @@ export function SearchForm({ initial, layout = 'hero', onSearched }) {
     setTo(from);
     setSwapTurns((n) => n + 1);
   };
-
-  const compact = layout === 'compact';
 
   return (
     <form onSubmit={submit} noValidate aria-label="Search trains">
@@ -106,13 +109,28 @@ export function SearchForm({ initial, layout = 'hero', onSearched }) {
 
       {!compact && (
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <DateShortcuts value={date} onChange={setDate} />
+          <div className="flex flex-wrap items-center gap-2">
+            <DateShortcuts value={date} onChange={setDate} />
+            {travelClass && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-100 py-1 pl-3 pr-1 text-sm font-medium text-gold-800">
+                Only {travelClass}
+                <button
+                  type="button"
+                  onClick={clearClass}
+                  aria-label={`Stop filtering to ${travelClass}`}
+                  className="grid size-5 place-items-center rounded-full hover:bg-gold-200"
+                >
+                  <X className="size-3.5" aria-hidden />
+                </button>
+              </span>
+            )}
+          </div>
           {items.length > 0 && (
             <RecentRoutes
               items={items}
               onSelect={(route) => {
                 add(route);
-                navigate(searchUrl({ ...route, date }));
+                navigate(searchUrl({ ...route, date, travelClass }));
               }}
             />
           )}

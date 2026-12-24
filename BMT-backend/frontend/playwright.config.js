@@ -21,7 +21,7 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     // Phones: read-only checks; flows that change data run once, on desktop.
-    { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /(a11y|pnr)\.spec\.js/ },
+    { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /(a11y|pnr|navigation)\.spec\.js/ },
   ],
   webServer: [
     {

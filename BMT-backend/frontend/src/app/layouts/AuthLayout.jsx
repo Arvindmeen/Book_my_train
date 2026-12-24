@@ -26,7 +26,7 @@ function JourneyArt() {
       <m.path
         d="M20 90 C 110 90, 120 30, 200 30 S 300 70, 340 40"
         fill="none"
-        stroke="#9DAEFC"
+        stroke="#E9C77C"
         strokeWidth="2.5"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
@@ -35,8 +35,8 @@ function JourneyArt() {
       />
       <circle cx="20" cy="90" r="6" fill="#fff" />
       <circle cx="20" cy="90" r="11" fill="none" stroke="rgb(255 255 255 / 0.3)" />
-      <circle cx="340" cy="40" r="6" fill="#9DAEFC" />
-      <circle cx="340" cy="40" r="11" fill="none" stroke="rgb(157 174 252 / 0.4)" />
+      <circle cx="340" cy="40" r="6" fill="#E9C77C" />
+      <circle cx="340" cy="40" r="11" fill="none" stroke="rgb(233 199 124 / 0.4)" />
     </svg>
   );
 }
@@ -71,7 +71,7 @@ export function AuthLayout() {
 
       <aside className="relative hidden overflow-hidden bg-brand-950 lg:flex lg:flex-col lg:justify-center lg:px-14">
         <div aria-hidden className="absolute -right-40 -top-40 size-[480px] rounded-full bg-brand-600/30 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-48 -left-24 size-[420px] rounded-full bg-brand-400/20 blur-3xl" />
+        <div aria-hidden className="absolute -bottom-48 -left-24 size-[420px] rounded-full bg-gold-400/15 blur-3xl" />
         <div className="relative max-w-md space-y-10">
           <JourneyArt />
           <h2 className="text-balance text-3xl font-semibold leading-tight text-white">
@@ -86,12 +86,12 @@ export function AuthLayout() {
                 transition={{ delay: 0.15 + i * 0.1, duration: 0.3 }}
                 className="flex gap-4"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#C3CDFE]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#F3D89B]">
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div>
                   <p className="font-medium text-white">{title}</p>
-                  <p className="text-sm text-[rgb(195_205_254/0.8)]">{text}</p>
+                  <p className="text-sm text-[rgb(242_220_227/0.85)]">{text}</p>
                 </div>
               </m.li>
             ))}
